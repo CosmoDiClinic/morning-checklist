@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmo Di – Morning Rooms Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --burgundy:#430E14;
+    --burgundy-2:#6B1414;
+    --wine:#5C1F2E;
+    --gold:#C9A36A;
+    --beige:#DCD2CC;
+    --cream:#FAF8F7;
+    --ok:#2e7d32;
+    --miss:#b00020;
+    --ink:#2b2b2b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Jost',Arial,sans-serif;
+    font-weight:300;
+    line-height:1.5;
+    padding:0 16px 64px;
+  }
+  .wrap{max-width:640px;margin:0 auto;}
+
+  header{
+    text-align:center;
+    padding:36px 0 24px;
+    border-bottom:1px solid var(--beige);
+    margin-bottom:8px;
+  }
+  header .brand{
+    font-family:'Cormorant Garamond',serif;
+    font-size:34px;
+    font-weight:600;
+    letter-spacing:.14em;
+    color:var(--burgundy);
+    text-transform:uppercase;
+  }
+  header .tag{
+    font-size:13px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-top:4px;
+  }
+  header h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    font-size:24px;
+    color:var(--wine);
+    margin:18px 0 2px;
+  }
+  header .date{font-size:13px;color:var(--burgundy-2);letter-spacing:.05em;}
+
+  .nurse{
+    margin:22px 0 8px;
+  }
+  label.lbl{
+    display:block;
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--burgundy-2);
+    margin-bottom:6px;
+  }
+  input[type=text],textarea{
+    width:100%;
+    font-family:inherit;
+    font-size:15px;
+    padding:11px 13px;
+    border:1px solid var(--beige);
+    border-radius:2px;
+    background:#fff;
+    color:var(--ink);
+  }
+  input[type=text]:focus,textarea:focus{
+    outline:none;border-color:var(--gold);
+  }
+  textarea{min-height:80px;resize:vertical;}
+
+  .room{
+    background:#fff;
+    border:1px solid var(--beige);
+    border-radius:3px;
+    margin-top:22px;
+    overflow:hidden;
+  }
+  .room-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:var(--burgundy);
+    color:#fff;
+    padding:14px 18px;
+  }
+  .room-num{
+    font-family:'Cormorant Garamond',serif;
+    font-size:26px;
+    font-weight:600;
+    line-height:1;
+  }
+  .room-head .rt{
+    font-size:12px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  .room-body{padding:14px 18px 18px;}
+
+  .item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:9px 0;
+    border-bottom:1px solid #f0eaea;
+  }
+  .item:last-of-type{border-bottom:none;}
+  .item input[type=checkbox]{
+    appearance:none;-webkit-appearance:none;
+    width:24px;height:24px;flex:0 0 24px;
+    border:1.5px solid var(--beige);
+    border-radius:3px;background:#fff;
+    cursor:pointer;position:relative;transition:.12s;
+  }
+  .item input[type=checkbox]:checked{
+    background:var(--burgundy);border-color:var(--burgundy);
+  }
+  .item input[type=checkbox]:checked::after{
+    content:"";position:absolute;left:8px;top:3px;
+    width:6px;height:12px;border:solid #fff;
+    border-width:0 2px 2px 0;transform:rotate(45deg);
+  }
+  .item .name{font-size:15px;flex:1;}
+  .item .name small{color:#9a8f8f;font-size:12px;}
+
+  .allrow{
+    display:flex;justify-content:flex-end;
+    margin-bottom:4px;
+  }
+  .allrow button{
+    background:none;border:none;
+    color:var(--burgundy-2);
+    font-family:inherit;font-size:12px;
+    letter-spacing:.1em;text-transform:uppercase;
+    cursor:pointer;padding:4px 0;
+  }
+  .allrow button:hover{color:var(--gold);}
+
+  .photo{
+    margin-top:16px;
+    padding-top:14px;
+    border-top:1px dashed var(--beige);
+  }
+  .photo .lbl{margin-bottom:8px;}
+  .photo-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--cream);
+    border:1px solid var(--gold);
+    color:var(--burgundy);
+    font-family:inherit;font-size:14px;
+    padding:11px 18px;border-radius:2px;cursor:pointer;
+    letter-spacing:.04em;
+  }
+  .photo-btn:hover{background:#f3ece2;}
+  .photo input[type=file]{display:none;}
+  .thumb{margin-top:10px;display:none;}
+  .thumb img{
+    max-width:100%;max-height:220px;
+    border:1px solid var(--beige);border-radius:2px;
+  }
+  .thumb .ok{
+    display:inline-block;margin-top:6px;
+    font-size:12px;color:var(--ok);letter-spacing:.05em;
+  }
+  .photo.missing .lbl{color:var(--miss);}
+
+  .submit{
+    width:100%;
+    margin-top:30px;
+    background:var(--burgundy);
+    color:#fff;
+    font-family:'Cormorant Garamond',serif;
+    font-size:19px;letter-spacing:.14em;text-transform:uppercase;
+    border:none;border-radius:2px;
+    padding:17px;cursor:pointer;transition:.15s;
+  }
+  .submit:hover{background:var(--wine);}
+  .submit:disabled{opacity:.55;cursor:default;}
+
+  #status{
+    margin-top:16px;text-align:center;font-size:14px;
+    min-height:22px;letter-spacing:.03em;
+  }
+  #status.err{color:var(--miss);}
+  #status.ok{color:var(--ok);}
+  #status.work{color:var(--burgundy-2);}
+
+  .done{
+    text-align:center;padding:40px 20px;
+  }
+  .done .check{
+    font-family:'Cormorant Garamond',serif;
+    font-size:60px;color:var(--gold);line-height:1;
+  }
+  .done h2{
+    font-family:'Cormorant Garamond',serif;
+    color:var(--burgundy);font-weight:500;margin:8px 0 4px;
+  }
+  .done a{color:var(--burgundy-2);}
+  .done button{
+    margin-top:22px;background:none;border:1px solid var(--gold);
+    color:var(--burgundy);font-family:inherit;font-size:13px;
+    letter-spacing:.12em;text-transform:uppercase;
+    padding:11px 22px;border-radius:2px;cursor:pointer;
+  }
+  .foot{
+    text-align:center;font-size:11px;color:#b7acac;
+    letter-spacing:.14em;text-transform:uppercase;margin-top:40px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">Cosmo Di</div>
+    <div class="tag">Aesthetic Clinic</div>
+    <h1>Morning Rooms Check</h1>
+    <div class="date" id="today"></div>
+  </header>
+
+  <main id="form">
+    <div class="nurse">
+      <label class="lbl" for="nurse">Nurse / your name</label>
+      <input type="text" id="nurse" autocomplete="off" placeholder="Enter your name">
+    </div>
+
+    <div id="rooms"></div>
+
+    <div class="nurse" style="margin-top:22px;">
+      <label class="lbl" for="comment">Comment (optional)</label>
+      <textarea id="comment" placeholder="Anything missing, low stock, or to flag for the manager"></textarea>
+    </div>
+
+    <button class="submit" id="submitBtn">Submit morning check</button>
+    <div id="status"></div>
+  </main>
+
+  <section id="done" class="done" style="display:none;">
+    <div class="check">✓</div>
+    <h2>Report saved</h2>
+    <p id="doneTime"></p>
+    <p><a id="pdfLink" href="#" target="_blank" rel="noopener">Open today's photo PDF</a></p>
+    <button id="againBtn">New check</button>
+  </section>
+
+  <div class="foot">Internal use · Cosmo Di</div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG – paste your Web App URL here after deploying Apps Script
+   ============================================================ */
+var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbznr02heb2ZnojZ0XhtNFJ6iaHW67YS0zdQipuzu2ccPChRzc3B3ptBR6lyWhg9rHaE/exec';
+
+var CHECK_ITEMS = [
+  {label:'Fan / dryer',            key:'fan/dryer'},
+  {label:'Mirror',                 key:'mirror'},
+  {label:'Anti-stress ball',       key:'anti-stress ball'},
+  {label:'SPF',                    key:'SPF'},
+  {label:'Moisturizer',            key:'moisturizer'},
+  {label:'Cleanser',               key:'cleanser'},
+  {label:'Brushes',                key:'brushes'},
+  {label:'Vaseline',               key:'vaseline'},
+  {label:'EMLA',                   key:'EMLA'},
+  {label:'Syringes – insulin',     key:'syringes insulin (min 10)', note:'min 10 pcs'},
+  {label:'Syringes – 3 ml',        key:'syringes 3ml (min 10)',     note:'min 10 pcs'},
+  {label:'Syringes – 5 ml',        key:'syringes 5ml (min 10)',     note:'min 10 pcs'}
+];
+var ROOMS = ['1','2','3'];
+
+var photoData = {}; // room -> {base64, type}
+
+/* build the date line */
+document.getElementById('today').textContent =
+  new Date().toLocaleDateString('en-GB',
+    {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+
+/* build room blocks */
+var roomsEl = document.getElementById('rooms');
+ROOMS.forEach(function(room){
+  var itemsHtml = CHECK_ITEMS.map(function(it,i){
+    var note = it.note ? ' <small>('+it.note+')</small>' : '';
+    return '<label class="item">' +
+      '<input type="checkbox" data-room="'+room+'" data-key="'+it.key+'">' +
+      '<span class="name">'+it.label+note+'</span></label>';
+  }).join('');
+
+  var block =
+    '<div class="room">' +
+      '<div class="room-head"><span class="room-num">'+room+'</span>' +
+      '<span class="rt">Room '+room+'</span></div>' +
+      '<div class="room-body">' +
+        '<div class="allrow"><button type="button" data-all="'+room+'">Check all</button></div>' +
+        itemsHtml +
+        '<div class="photo" id="photo-'+room+'">' +
+          '<label class="lbl">Photo of room '+room+'</label>' +
+          '<label class="photo-btn">📷 Take / choose photo' +
+            '<input type="file" accept="image/*" capture="environment" data-room="'+room+'">' +
+          '</label>' +
+          '<div class="thumb" id="thumb-'+room+'"><img><div class="ok">Photo attached</div></div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  roomsEl.insertAdjacentHTML('beforeend', block);
+});
+
+/* check-all buttons */
+document.querySelectorAll('[data-all]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var room = btn.getAttribute('data-all');
+    document.querySelectorAll('input[type=checkbox][data-room="'+room+'"]')
+      .forEach(function(c){ c.checked = true; });
+  });
+});
+
+/* photo handling with client-side compression */
+document.querySelectorAll('input[type=file]').forEach(function(inp){
+  inp.addEventListener('change', function(){
+    var room = inp.getAttribute('data-room');
+    var file = inp.files[0];
+    if(!file) return;
+    compressImage(file, function(base64, type){
+      photoData[room] = {base64:base64, type:type};
+      var thumb = document.getElementById('thumb-'+room);
+      thumb.querySelector('img').src = 'data:'+type+';base64,'+base64;
+      thumb.style.display = 'block';
+      document.getElementById('photo-'+room).classList.remove('missing');
+    });
+  });
+});
+
+function compressImage(file, cb){
+  var reader = new FileReader();
+  reader.onload = function(e){
+    var img = new Image();
+    img.onload = function(){
+      var maxW = 1280;
+      var scale = Math.min(1, maxW / img.width);
+      var w = Math.round(img.width * scale);
+      var h = Math.round(img.height * scale);
+      var canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      var dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+      cb(dataUrl.split(',')[1], 'image/jpeg');
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* submit */
+var submitBtn = document.getElementById('submitBtn');
+var statusEl = document.getElementById('status');
+
+submitBtn.addEventListener('click', function(){
+  var nurse = document.getElementById('nurse').value.trim();
+  if(!nurse){
+    setStatus('Please enter your name.', 'err'); return;
+  }
+
+  // require a photo per room
+  var missing = ROOMS.filter(function(r){ return !photoData[r]; });
+  if(missing.length){
+    missing.forEach(function(r){
+      document.getElementById('photo-'+r).classList.add('missing');
+    });
+    setStatus('Please add a photo for room '+missing.join(', ')+'.', 'err');
+    return;
+  }
+
+  var payload = { nurse:nurse, comment:document.getElementById('comment').value.trim(), rooms:{} };
+  ROOMS.forEach(function(room){
+    var checks = {};
+    document.querySelectorAll('input[type=checkbox][data-room="'+room+'"]').forEach(function(c){
+      checks[c.getAttribute('data-key')] = c.checked;
+    });
+    payload.rooms[room] = {
+      checks: checks,
+      photo: photoData[room].base64,
+      photoType: photoData[room].type
+    };
+  });
+
+  submitBtn.disabled = true;
+  setStatus('Uploading photos and saving report…', 'work');
+
+  fetch(WEB_APP_URL, {
+    method:'POST',
+    body: JSON.stringify(payload)
+    // no custom headers -> avoids CORS preflight with Apps Script
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(res){
+    if(res.status === 'ok'){
+      showDone(res.pdf);
+    } else {
+      throw new Error(res.message || 'Unknown error');
+    }
+  })
+  .catch(function(err){
+    submitBtn.disabled = false;
+    setStatus('Could not save: ' + err.message + '. Please try again.', 'err');
+  });
+});
+
+function setStatus(msg, cls){
+  statusEl.textContent = msg;
+  statusEl.className = cls || '';
+}
+
+function showDone(pdfUrl){
+  document.getElementById('form').style.display = 'none';
+  document.getElementById('done').style.display = 'block';
+  document.getElementById('doneTime').textContent =
+    'Submitted at ' + new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  var link = document.getElementById('pdfLink');
+  if(pdfUrl){ link.href = pdfUrl; } else { link.parentNode.style.display='none'; }
+}
+
+document.getElementById('againBtn').addEventListener('click', function(){
+  location.reload();
+});
+</script>
+</body>
+</html>
