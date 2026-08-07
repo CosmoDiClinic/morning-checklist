@@ -160,6 +160,22 @@
     padding-top:14px;
     border-top:1px dashed var(--beige);
   }
+
+  .equip{
+    margin-top:16px;
+    padding:12px 14px 4px;
+    background:#faf6ef;
+    border:1px solid var(--gold);
+    border-radius:3px;
+  }
+  .equip-lbl{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--burgundy);
+    margin-bottom:2px;
+    font-weight:500;
+  }
   .photo .lbl{margin-bottom:8px;}
   .photo-btn{
     display:inline-flex;align-items:center;gap:8px;
@@ -293,6 +309,14 @@ var CHECK_ITEMS = [
 ];
 var ROOMS = ['1','2','3'];
 
+// Equipment per room. Keys MUST match the backend: "equipment: NAME (on/works/ready)".
+var ROOM_EQUIPMENT = {
+  '1': ['VISIA'],
+  '2': ['HydraFacial', 'Wonder Axon'],
+  '3': ['Morpheus', 'IPL', 'Dermapen']
+};
+function equipKey(name){ return 'equipment: ' + name + ' (on/works/ready)'; }
+
 var photoData = {}; // room -> {base64, type}
 
 /* build the date line */
@@ -310,6 +334,18 @@ ROOMS.forEach(function(room){
       '<span class="name">'+it.label+note+'</span></label>';
   }).join('');
 
+  // Equipment block for this room (checked as: switches on, works, ready).
+  var equipList = ROOM_EQUIPMENT[room] || [];
+  var equipHtml = '';
+  if (equipList.length){
+    equipHtml = '<div class="equip"><div class="equip-lbl">Equipment – on / works / ready</div>' +
+      equipList.map(function(name){
+        return '<label class="item">' +
+          '<input type="checkbox" data-room="'+room+'" data-key="'+equipKey(name)+'">' +
+          '<span class="name">'+name+'</span></label>';
+      }).join('') + '</div>';
+  }
+
   var block =
     '<div class="room">' +
       '<div class="room-head"><span class="room-num">'+room+'</span>' +
@@ -317,6 +353,7 @@ ROOMS.forEach(function(room){
       '<div class="room-body">' +
         '<div class="allrow"><button type="button" data-all="'+room+'">Check all</button></div>' +
         itemsHtml +
+        equipHtml +
         '<div class="photo" id="photo-'+room+'">' +
           '<label class="lbl">Photo of room '+room+'</label>' +
           '<label class="photo-btn">📷 Take / choose photo' +
